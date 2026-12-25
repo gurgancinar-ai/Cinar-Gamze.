@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4f5">
+<title>Cinar & Gamze — Our Little World</title>
+<style>
+:root{--rose:#c65c76;--deep:#71394a;--pink:#fff1f3;--cream:#fffaf7;--ink:#49353a;--muted:#987e83;--line:#f0dce0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff5f6,#fffaf7 42%,#fff);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:48px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#ffe0e6 0,transparent 55%)}
+.heart{color:#d88a9d;font-size:24px;letter-spacing:12px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin:20px 0}
+h1{font-size:clamp(44px,10vw,78px);font-weight:400;line-height:.98;margin:10px 0;color:var(--deep)}h1 em{font-weight:400;color:var(--rose)}.sub{font-size:18px;color:var(--muted);font-style:italic;max-width:430px;line-height:1.6;margin:20px auto}
+.pill{border:1px solid #e7b8c3;border-radius:30px;background:#fff9fa;color:var(--deep);padding:12px 20px;font:12px Arial;letter-spacing:1px;text-transform:uppercase}
+main{max-width:900px;margin:auto;padding:0 18px 70px}.section{padding:42px 0;border-top:1px solid var(--line)}.section h2{text-align:center;font-weight:400;font-size:34px;color:var(--deep);margin:0 0 8px}.intro{text-align:center;color:var(--muted);font-style:italic;margin:0 0 28px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.photo{background:white;padding:10px 10px 18px;box-shadow:0 8px 25px #75445312;transform:rotate(var(--tilt,0deg))}.photo img{width:100%;height:220px;object-fit:cover;background:#f8e8eb;display:block}.photo p{text-align:center;margin:12px 0 0;font-style:italic;color:var(--deep)}
+.letter{max-width:650px;margin:auto;background:#fff;padding:30px;border:1px solid var(--line);box-shadow:0 10px 30px #7544530d;line-height:1.9;font-size:18px;white-space:pre-wrap}.timeline{max-width:620px;margin:auto}.event{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}.date{color:var(--rose);font:12px Arial;letter-spacing:1px;text-transform:uppercase;padding-top:5px}.event h3{margin:0 0 6px;font-size:21px;font-weight:400;color:var(--deep)}.event p{margin:0;color:var(--muted);line-height:1.6}
+.secret{max-width:520px;margin:auto;text-align:center;background:#fff4f6;border-radius:20px;padding:28px}.secret input{width:min(100%,260px);padding:12px;border:1px solid #e7c7cf;border-radius:10px;background:white;margin:8px}.secret button,.admin button{border:0;background:var(--rose);color:white;border-radius:22px;padding:11px 18px}.secret-message{display:none;margin-top:20px;font-style:italic;font-size:20px;line-height:1.6;color:var(--deep)}
+footer{text-align:center;padding:30px;color:#b18c95;font-size:14px}.admin-launch{position:fixed;right:14px;bottom:14px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:30px;padding:10px 14px;font:12px Arial;box-shadow:0 4px 18px #0001}
+.admin{display:none;position:fixed;inset:0;background:#fffaf9;z-index:10;overflow:auto;padding:22px}.admin-inner{max-width:720px;margin:auto}.admin h2{font-size:32px;color:var(--deep);font-weight:400}.admin label{display:block;font:12px Arial;color:var(--muted);margin:14px 0 6px}.admin input,.admin textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink)}.admin textarea{min-height:90px}.admin .row{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.admin .secondary{background:#f2e4e7;color:var(--deep)}.hint{font:13px Arial;line-height:1.6;color:var(--muted);background:#fff0f2;padding:14px;border-radius:12px}.item-editor{border:1px solid var(--line);padding:14px;border-radius:12px;margin:12px 0;background:white}
+@media(max-width:520px){.event{grid-template-columns:78px 1fr;gap:10px}.letter{padding:22px;font-size:16px}.photo img{height:190px}}
+</style>
+</head>
+<body>
+<section class="hero"><div><div class="heart">♡ ♡ ♡</div><div class="eyebrow">a little place just for us</div><h1>Cinar <em>&</em><br>Gamze</h1><p class="sub" id="tagline">In a world full of moments, you're my favourite one.</p><button class="pill" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">Explore our memories ↓</button></div></section>
+<main>
+<section class="section" id="memories"><h2>Our memories</h2><p class="intro">Little moments, forever kept.</p><div class="gallery" id="gallery"></div></section>
+<section class="section"><h2>A letter for you</h2><p class="intro">Words I hope you never forget.</p><div class="letter" id="letter"></div></section>
+<section class="section"><h2>Our story</h2><p class="intro">Every chapter is my favourite when it's with you.</p><div class="timeline" id="timeline"></div></section>
+<section class="section"><h2>A little secret</h2><p class="intro">There's something waiting just for you.</p><div class="secret"><div>♡ Enter our secret word ♡</div><input id="secretInput" placeholder="Our special word" aria-label="Secret word"><button onclick="reveal()">Unlock</button><div class="secret-message" id="secretMessage"></div></div></section>
+</main><footer>Made with love, for Gamze. Always. ♡</footer>
+<button class="admin-launch" onclick="openAdmin()">✎ Edit our page</button>
+<div class="admin" id="admin"><div class="admin-inner">
+<h2>Edit your little world ♡</h2><p class="hint">Changes preview in this browser. When you're happy, choose <b>Download updated website</b> and upload the downloaded <b>index.html</b> to your GitHub Pages repository to publish the changes for everyone. No subscription required.</p>
+<label>Opening message</label><textarea id="eTag"></textarea>
+<label>Love letter</label><textarea id="eLetter"></textarea>
+<label>Secret word (case-insensitive)</label><input id="eWord">
+<label>Secret message</label><textarea id="eSecret"></textarea>
+<h3>Photos & captions</h3><div id="photoEditors"></div><div class="row"><button onclick="addPhoto()">＋ Add photo</button></div>
+<h3>Relationship timeline</h3><div id="eventEditors"></div><div class="row"><button onclick="addEvent()">＋ Add memory</button></div>
+<div class="row"><button onclick="savePreview()">Save preview</button><button onclick="downloadSite()">Download updated website</button><button class="secondary" onclick="closeAdmin()">Close editor</button></div>
+<p class="hint">Tip: keep photos reasonably small (around 1–2 MB each) so the website loads quickly. Keep a backup of your downloaded index.html.</p>
+</div></div>
+<script>
+const starter={
+tagline:"In a world full of moments, you're my favourite one.",
+letter:"My Gamze,\\n\\nI wanted to make you a little place that belongs to us. Every photo, every laugh and every ordinary day with you means more to me than I can explain. Thank you for being part of my life. I hope whenever you tap this bracelet, you remember how loved you are.\\n\\nAlways yours,\\nCinar ♡",
+word:"always",secret:"If you ever wonder how much you mean to me, the answer is more than all the stars in the sky. I choose you, today and every day. ♡",
+photos:[{src:"",caption:"Our first favourite memory"},{src:"",caption:"A moment I wish I could replay"},{src:"",caption:"My favourite person"}],
+events:[{date:"The beginning",title:"When our story started",desc:"Add the date and tell the story of how we met."},{date:"A favourite day",title:"A day I'll always remember",desc:"Add one of your favourite memories together."}]
+};
+let data=structuredClone(starter);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){document.getElementById('tagline').textContent=data.tagline;document.getElementById('letter').textContent=data.letter;
+document.getElementById('gallery').innerHTML=data.photos.map((p,i)=>`<div class="photo" style="--tilt:${i%2?1.2:-1}deg">${p.src?`<img src="${p.src}" alt="${esc(p.caption)}">`:`<div style="height:220px;display:grid;place-items:center;background:#fff0f3;color:#c78b99;font-size:42px">♡</div>`}<p>${esc(p.caption)}</p></div>`).join('');
+document.getElementById('timeline').innerHTML=data.events.map(e=>`<div class="event"><div class="date">${esc(e.date)}</div><div><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p></div></div>`).join('')}
+function reveal(){if(document.getElementById('secretInput').value.trim().toLowerCase()===data.word.trim().toLowerCase()){document.getElementById('secretMessage').textContent=data.secret;document.getElementById('secretMessage').style.display='block'}else alert('Not quite, try again ♡')}
+function openAdmin(){document.getElementById('admin').style.display='block';fillEditor()}
+function closeAdmin(){document.getElementById('admin').style.display='none'}
+function fillEditor(){eTag.value=data.tagline;eLetter.value=data.letter;eWord.value=data.word;eSecret.value=data.secret;document.getElementById('photoEditors').innerHTML='';data.photos.forEach((p,i)=>photoEditor(p,i));document.getElementById('eventEditors').innerHTML='';data.events.forEach((e,i)=>eventEditor(e,i))}
+function photoEditor(p,i){let d=document.createElement('div');d.className='item-editor';d.innerHTML=`<label>Photo ${i+1}</label><input type="file" accept="image/*" id="photoFile${i}"><label>Caption</label><input id="photoCaption${i}" value="${esc(p.caption)}"><button class="secondary" onclick="removePhoto(${i})">Remove photo</button>${p.src?'<p class="hint">Photo added ✓</p>':''}`;document.getElementById('photoEditors').appendChild(d);d.querySelector('input[type=file]').addEventListener('change',ev=>{let f=ev.target.files[0];if(!f)return;if(f.size>3*1024*1024){alert('Please choose an image under 3 MB.');ev.target.value='';return}let r=new FileReader();r.onload=()=>{data.photos[i].src=r.result;};r.readAsDataURL(f)})}
+function eventEditor(e,i){let d=document.createElement('div');d.className='item-editor';d.innerHTML=`<label>Date or occasion</label><input id="eventDate${i}" value="${esc(e.date)}"><label>Title</label><input id="eventTitle${i}" value="${esc(e.title)}"><label>Details</label><textarea id="eventDesc${i}">${esc(e.desc)}</textarea><button class="secondary" onclick="removeEvent(${i})">Remove memory</button>`;document.getElementById('eventEditors').appendChild(d)}
+function collect(){data.tagline=eTag.value;data.letter=eLetter.value;data.word=eWord.value;data.secret=eSecret.value;data.photos.forEach((p,i)=>{let el=document.getElementById('photoCaption'+i);if(el)p.caption=el.value});data.events.forEach((e,i)=>{e.date=document.getElementById('eventDate'+i)?.value??e.date;e.title=document.getElementById('eventTitle'+i)?.value??e.title;e.desc=document.getElementById('eventDesc'+i)?.value??e.desc})}
+function savePreview(){collect();render();alert('Preview updated in this browser. Download the updated website to publish it online.')}
+function addPhoto(){collect();data.photos.push({src:"",caption:"A new memory"});fillEditor()}
+function removePhoto(i){collect();data.photos.splice(i,1);fillEditor()}
+function addEvent(){collect();data.events.push({date:"A special date",title:"A new memory",desc:"Write what made this moment special."});fillEditor()}
+function removeEvent(i){collect();data.events.splice(i,1);fillEditor()}
+function downloadSite(){collect();render();let source=document.documentElement.outerHTML;source=source.replace('let data=structuredClone(starter);','let data='+JSON.stringify(data)+';');let blob=new Blob(['<!doctype html>\\n'+source],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();URL.revokeObjectURL(a.href);alert('Your updated index.html has been downloaded. Upload it to GitHub to publish your changes.')}
+render();
+</script></body></html>
